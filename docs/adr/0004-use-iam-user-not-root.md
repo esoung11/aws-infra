@@ -1,7 +1,7 @@
 # 4. Use a dedicated IAM user for Terraform, not the root account
 
 Date: 2026-10-02 (recorded 2026-10-19)
-Status: Accepted
+Status: Superseded by ADR-0006
 
 ## Context
 Terraform needs AWS credentials. The root account has unlimited power: it can

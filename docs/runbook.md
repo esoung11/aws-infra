@@ -37,3 +37,15 @@ Expected: <!-- what "good" looks like -->
 ## Known issues / war stories
 <!-- Real snags hit while building, and the fix. Great interview material. -->
 -
+
+## Laptop lost or stolen while signed in
+The session can act as `terraform-deployer` for up to 12 hours. From another
+device, sign in to the console as root (MFA):
+1. IAM → Users → `terraform-cli` → attach the AWS policy `AWSDenyAll`. This blocks
+   the user, including sessions that are already signed in.
+2. IAM → Roles → `terraform-deployer` → Revoke sessions. This cuts off any role
+   credentials already handed out.
+3. CloudTrail → Event history: check what the user and the role did.
+4. Reset the password and the MFA device, then remove `AWSDenyAll`.
+
+Daily habit: `aws logout --profile signin` when finished, and lock the screen.
