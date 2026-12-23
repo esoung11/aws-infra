@@ -21,6 +21,9 @@ provider "aws" {
 
 resource "aws_s3_bucket" "state" {
   bucket = "esoung-tfstate-apse2-project"
+    lifecycle {
+    prevent_destroy = true
+  }
 }
 resource "aws_s3_bucket_versioning" "state" {
   bucket = aws_s3_bucket.state.id
